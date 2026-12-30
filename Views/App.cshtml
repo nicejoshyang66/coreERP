@@ -1,0 +1,39 @@
+@* 2026-12-04 16:05 added: the only Razor page of coreERP (Inertia root view) *@
+@* First visit: this HTML is sent with the page data (JSON); Vue (ClientApp/app.js) shows the page. *@
+@* After that, Inertia only asks the server for JSON and swaps the Vue page (no full reload). *@
+@using System.Text.Json
+@using System.Text.Json.Serialization
+@using InertiaCore.Utils
+@{
+    Layout = null;
+    //model=the inertia page data{component,props,url,version}
+    //its class is internal in inertiacore, so use object
+    object page = Model;
+
+    // page data->json(camelcase, same as inertiacore use for inertia request)
+    // the default encoder escapes<> & , so the json is saft inside
+    JsonSerializerOptions jsonOptions = new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        ReferenceHandler = ReferenceHandler.IgnoreCycles
+    };
+    string pageJson = JsonSerializer.Serialize(page, jsonOptions);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>codeERP</title>
+    @Vite.Input("ClientApp/app.js")
+</head>
+
+<body>
+    <!-- Inertia v3 reads the first page from this script tag -->
+    <script data-page="app" type="application/json">@Html.Raw(pageJson)</script>
+    <div id=app></div>
+</body>
+
+</html>

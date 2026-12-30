@@ -1,0 +1,293 @@
+/* 2026-10-24 17:35 added (jsERP): layout styles (RWD, no AdminLTE) */
+/* 2026-12-04 16:20 copied to coreERP (ClientApp/css/app.css, imported by app.js); v-cloak removed (Vue renders the whole page) */
+
+
+:root {
+    --topbar-height: 56px;
+    --sidebar-width: 250px;
+}
+
+body {
+    background-color: #f4f6f9;
+}
+
+/* ---------- Login page ---------- */
+.login-page {
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+}
+
+.login-header {
+    background-color: #0b5ed7;
+}
+
+/* ---------- Top bar ---------- */
+.app-topbar {
+    height: var(--topbar-height);
+}
+
+/* ---------- Left menu ---------- */
+.app-sidebar {
+    position: fixed;
+    top: var(--topbar-height);
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    z-index: 1020;
+    transition: transform 0.25s;
+    background-color: #1e293b;   /* 2026-12-15 16:00 added: dark blue-gray (was bg-dark) */
+    padding: 0.75rem 0.6rem;     /* 2026-12-15 16:00 added */
+}
+
+/* 2026-12-15 16:00 modified: rounded items, small gap between them */
+.app-menu .nav-link {
+    color: #cbd5e1;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+
+/* mouse over = gray background */
+.app-menu .nav-link:hover {
+    color: #fff;
+    background-color: #334155;   /* 2026-12-15 16:00 modified */
+}
+
+/* current page = blue background */
+.app-menu .nav-link.active {
+    color: #fff;
+    background-color: #0d6efd;
+    font-weight: 500;            /* 2026-12-15 16:00 added */
+}
+
+/* 2026-12-15 16:00 added: opened module = white bold text */
+.app-menu .app-menu-parent.opened {
+    color: #fff;
+    font-weight: 500;
+}
+
+/* 2026-12-15 16:00 modified: children are indented, with a thin guide line on the left */
+.app-submenu {
+    margin-left: 1.1rem;
+    padding-left: 0.6rem;
+    border-left: 1px solid #334155;
+    margin-bottom: 0.25rem;
+}
+
+.app-submenu .nav-link {
+    padding: 0.4rem 0.75rem;
+    font-size: 1rem; /* 2026-10-28 12:00 modified: same size as main menu (was 0.9rem) */
+}
+
+/* 2026-12-15 16:30 removed: breadcrumb styles (not needed) */
+
+/* 2026-10-28 12:10 removed: .menu-todo gray style (menu is only show / hide now) */
+
+/* 2026-10-28 15:00 added: table with its own scroll bar, header stays on top */
+.table-scroll {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.table-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* ---------- Page content ---------- */
+.app-main {
+    padding-top: var(--topbar-height);
+    transition: margin-left 0.25s;
+}
+
+/* Dark background behind the menu (phone only) */
+.sidebar-backdrop {
+    display: none;
+}
+
+/* ---------- Desktop (>= 992px): menu shown, click to hide ---------- */
+@media (min-width: 992px) {
+    .app-main {
+        margin-left: var(--sidebar-width);
+    }
+
+    body.sidebar-toggled .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-toggled .app-main {
+        margin-left: 0;
+    }
+}
+
+/* ---------- Phone / tablet (< 992px): menu hidden, click to show ---------- */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-toggled .app-sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-toggled .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        top: var(--topbar-height);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 1010;
+    }
+}
+
+/* ---------- 2026-10-29 16:26 added: page title (h1 of each page) ---------- */
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212529;
+    padding: 0.25rem 0 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+    border-left: 5px solid #0d6efd;          /* blue bar on the left, same as the top bar */
+    border-bottom: 1px solid #dee2e6;        /* thin line below */
+}
+
+/* Phone: a little smaller */
+@media (max-width: 575.98px) {
+    .page-title {
+        font-size: 1.25rem;
+    }
+}
+
+/* 2026-11-30 10:00 added: button without right (新增 / 修改 / 刪除 ...), used with disabled
+   Gray + lock icon, so users can see it is locked. pointer-events: auto -> the title tooltip still shows */
+.btn.btn-noright,
+.btn.btn-noright:disabled {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+    color: #6c757d;
+    opacity: 1;
+    pointer-events: auto;
+    cursor: not-allowed;
+}
+
+/* ==================== 2026-12-14 11:30 added: data page style (moved from BASComPay/List.vue) ==================== */
+/* Used by every list page:
+   .data-panel / .data-panel-header : blue title bar of the page and the modals
+   .data-table   : smaller table text
+   .col-actions  : first column with icon buttons (eye / pencil / x)
+   .btn-icon     : icon button without border
+   .icon-noright : gray lock icon (no right)
+   .data-form    : modal form with labels on the left */
+.data-panel {
+    border-color: #4a89dc;
+}
+
+.data-panel-header {
+    background-color: #4a89dc;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+}
+
+.data-table {
+    font-size: 0.875rem;
+}
+
+.col-actions {
+    width: 80px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.btn-icon {
+    border: 0;
+    background: none;
+    padding: 0 0.2rem;
+}
+
+.btn-icon:hover:not(:disabled) {
+    opacity: 0.7;
+}
+
+.icon-noright {
+    color: #adb5bd;
+    cursor: not-allowed;
+}
+
+.data-form .col-form-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* read only field is gray too (e.g. 代號 when editing) */
+.data-form .form-control[readonly] {
+    background-color: #e9ecef;
+}
+
+/* ==================== 2026-12-14 14:00 added: yellow confirm box (Components/ConfirmBox.vue) ==================== */
+.confirm-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 2000;                 /* above the Bootstrap modal (1055) */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8rem 1rem 1rem 1rem;  /* box near the top */
+}
+
+.confirm-box {
+    width: 100%;
+    max-width: 600px;
+    background-color: #fcf8e3;     /* light yellow */
+    border: 1px solid #faebcc;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    padding: 1rem 1.25rem;
+}
+
+.confirm-title {
+    color: #8a6d3b;                /* brown text */
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.confirm-message {
+    color: #8a6d3b;
+    white-space: pre-line;
+    margin-bottom: 0.75rem;
+}
+
+/* orange 確定 button */
+.confirm-ok {
+    background-color: #f0ad4e;
+    border-color: #eea236;
+    color: #fff;
+    font-weight: 600;
+}
+
+.confirm-ok:hover,
+.confirm-ok:focus {
+    background-color: #ec971f;
+    border-color: #d58512;
+    color: #fff;
+}
+
+/* ==================== 2026-12-24 14:00 added: a modal opened over another modal ==================== */
+/* e.g. BASObject: 所屬分類 picker over the object form                                             */
+/* Bootstrap: modal = 1055, backdrop = 1050. The 2nd backdrop must cover the 1st modal.            */
+.modal-stack {
+    z-index: 1065;
+}
+
+.modal-backdrop ~ .modal-backdrop {
+    z-index: 1060;
+}

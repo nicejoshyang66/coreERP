@@ -1,0 +1,37 @@
+{
+    "html-css-class-completion.HTMLLanguages": [
+        "html",
+        "vue",
+        "razor",
+        "aspnetcorerazor",
+        "blade",
+        "handlebars",
+        "twig",
+        "django-html",
+        "php",
+        "markdown",
+        "erb",
+        "ejs",
+        "svelte"
+    ],
+    "html-css-class-completion.excludeGlobPattern": "{**/bin/**,**/obj/**,**/node_modules/**}",
+
+    // HTML CSS Support (ecmel): class name IntelliSense in .vue files  2026-12-07 14:20 added
+    "css.enabledLanguages": ["html", "vue"],
+    "css.styleSheets": [
+        "node_modules/bootstrap/dist/css/bootstrap.css",
+        "node_modules/bootstrap-icons/font/bootstrap-icons.css",
+        "ClientApp/css/app.css"
+    ],
+
+    // Show suggestions automatically inside strings (e.g. class="..."), no Ctrl+Space needed  2026-12-07 14:50 added
+    "editor.quickSuggestions": {
+        "strings": "on"
+    },
+
+    // Format .vue files on save with Vue - Official (Volar)  2026-12-07 10:00 added
+    "[vue]": {
+        "editor.defaultFormatter": "Vue.volar",
+        "editor.formatOnSave": true
+    }
+}

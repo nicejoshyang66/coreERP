@@ -1,0 +1,21 @@
+{
+  "name": "coreerp",
+  "private": true,
+  "type": "module",
+  "description": "coreERP front end: Vue 3 + Inertia + Bootstrap 5 (built by Vite). 2026-12-04 14:30 added",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@inertiajs/vue3": "^3.11.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "laravel-vite-plugin": "^3.2.1",
+    "vite": "^8.4.1"
+  }
+}
